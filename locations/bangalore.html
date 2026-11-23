@@ -264,7 +264,7 @@
             align-items: center;
             border-bottom: 2px solid var(--primary-color);
             position: sticky;
-            top: 0;
+            top: 32px;
             z-index: 1000;
         }
 
@@ -1008,74 +1008,144 @@
                 padding: 25px;
             }
         }
-    </style>
+    
+/* ==========================================================================
+   18+ Adult Content Moving Warning Bar (Top Floating Right-to-Left Ticker)
+   ========================================================================== */
+.adult-warning-bar {
+  position: sticky;
+  top: 0;
+  z-index: 10001;
+  width: 100%;
+  background: linear-gradient(90deg, #0b1120 0%, #1e1b4b 50%, #0b1120 100%);
+  border-bottom: 2px solid #dc2626;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.warning-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: warning-scroll-rtl 65s linear infinite;
+  will-change: transform;
+}
+
+.warning-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+.warning-marquee-content {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 6px 18px;
+  white-space: nowrap;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #f1f5f9;
+  letter-spacing: 0.3px;
+}
+
+.warning-badge-18 {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #dc2626;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 11px;
+  padding: 2.5px 8px;
+  border-radius: 4px;
+  letter-spacing: 0.5px;
+  box-shadow: 0 0 10px rgba(220, 38, 38, 0.6);
+}
+
+.warning-badge-alert {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(220, 38, 38, 0.2);
+  color: #f87171;
+  border: 1px solid #ef4444;
+  font-weight: 700;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.warning-divider {
+  color: #ef4444;
+  font-size: 8px;
+  opacity: 0.7;
+}
+
+@keyframes warning-scroll-rtl {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (max-width: 768px) {
+  header {
+    top: 29px !important;
+  }
+  .warning-marquee-track {
+    animation-duration: 52s;
+  }
+  .warning-marquee-content {
+    font-size: 11.5px;
+    padding: 5px 12px;
+    gap: 13px;
+  }
+  .warning-badge-18,
+  .warning-badge-alert {
+    font-size: 10px;
+    padding: 1.5px 6px;
+  }
+}
+
+@media (max-width: 480px) {
+  .warning-marquee-track {
+    animation-duration: 45s;
+  }
+}
+
+</style>
 </head>
 
 <body>
-
-    <!-- 18+ Age Verification Modal -->
-    <div id="age-modal" class="modal-overlay">
-        <div class="modal-content">
-            <div class="age-icon-wrapper">
-                <div class="age-icon-circle">
-                    <svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="#dc2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block;margin:auto;">
-                        <circle cx="12" cy="12" r="10"/>
-                        <line x1="12" y1="8" x2="12" y2="12"/>
-                        <line x1="12" y1="16" x2="12.01" y2="16"/>
-                    </svg>
-                </div>
-                <span class="age-badge">18+</span>
-            </div>
-
-            <div class="modal-title">Adult Content &amp; Age Advisory</div>
-
-            <p class="modal-primary-text"><strong>CityHaldwani is an adult classifieds directory.</strong> The pages you are about to view contain mature content, verified companion advertisements, and adult language meant only for individuals aged 18+.</p>
-
-            <p class="modal-secondary-text">I verify that I have reached the age of majority in my location and agree to abide by all platform<br>
-                <a href="/user-agreement" class="terms-link" target="_blank" rel="noopener noreferrer">Terms and Conditions</a>
-            </p>
-
-            <div class="modal-actions">
-                <button id="btn-accept" class="btn-modal-accept" type="button">I AM 18+ — AGREE &amp; ENTER</button>
-                <button id="btn-decline" class="btn-modal-decline" type="button">I am under 18 (Leave)</button>
-            </div>
-        </div>
+  <!-- 18+ Adult Content Moving Warning Bar -->
+  <aside class="adult-warning-bar" role="alert" aria-label="18+ Adult Content Warning">
+    <div class="warning-marquee-track">
+      <div class="warning-marquee-content">
+        <span class="warning-badge-18">🔞 18+ STRICT ADULT WARNING</span>
+        <span>This portal contains age-restricted 18+ adult classifieds and sensitive content intended strictly for consenting adults aged 18 and older.</span>
+        <span class="warning-badge-alert">⚠️ AGE VERIFICATION REQUIRED</span>
+        <span>By accessing CityHaldwani.in, you confirm under penalty of law that you are at least 18 years of age and agree to our User Agreement &amp; Privacy Policy.</span>
+        <span class="warning-divider">&#9670;</span>
+        <span>Strict Zero Advance Payment Guarantee &bull; 100% Genuine Verified Companions &bull; Cash On Direct Meeting Only &bull; Complete Discretion</span>
+        <span class="warning-divider">&#9670;</span>
+        <span>If you are under 18 years of age or find adult classifieds objectionable, please exit this portal immediately.</span>
+      </div>
+      <div class="warning-marquee-content" aria-hidden="true">
+        <span class="warning-badge-18">🔞 18+ STRICT ADULT WARNING</span>
+        <span>This portal contains age-restricted 18+ adult classifieds and sensitive content intended strictly for consenting adults aged 18 and older.</span>
+        <span class="warning-badge-alert">⚠️ AGE VERIFICATION REQUIRED</span>
+        <span>By accessing CityHaldwani.in, you confirm under penalty of law that you are at least 18 years of age and agree to our User Agreement &amp; Privacy Policy.</span>
+        <span class="warning-divider">&#9670;</span>
+        <span>Strict Zero Advance Payment Guarantee &bull; 100% Genuine Verified Companions &bull; Cash On Direct Meeting Only &bull; Complete Discretion</span>
+        <span class="warning-divider">&#9670;</span>
+        <span>If you are under 18 years of age or find adult classifieds objectionable, please exit this portal immediately.</span>
+      </div>
     </div>
+  </aside>
+
+    
     </div>
-    <script>
-        (function () {
-            try {
-                localStorage.removeItem('ageVerified');
-                sessionStorage.removeItem('ageVerified');
-                var m = document.getElementById('age-modal');
-                var bAccept = document.getElementById('btn-accept');
-                var bDecline = document.getElementById('btn-decline');
-
-                if (sessionStorage.getItem('ch_age_consent') !== 'true') {
-                    if (m) {
-                        m.style.display = 'flex';
-                        document.body.style.overflow = 'hidden';
-                    }
-                }
-
-                if (bAccept && m) {
-                    bAccept.onclick = function () {
-                        try {
-                            sessionStorage.setItem('ch_age_consent', 'true');
-                        } catch (e) { }
-                        m.style.display = 'none';
-                        document.body.style.overflow = '';
-                    };
-                }
-
-                if (bDecline) {
-                    bDecline.onclick = function () {
-                        window.location.href = 'https://www.google.com';
-                    };
-                }
-            } catch (e) { }
-        })();
-    </script>
+    
 
     <header>
         <a href="/index.html" class="logo">
@@ -1878,26 +1948,7 @@
     <script>
         document.addEventListener("DOMContentLoaded", function () {
 
-            /* --- Age Verification Modal Event Handlers --- */
-            const modal = document.getElementById('age-modal');
-            const btnAccept = document.getElementById('btn-accept');
-            const btnDecline = document.getElementById('btn-decline');
-
-            if (btnAccept && modal) {
-                btnAccept.addEventListener('click', function () {
-                    try {
-                        sessionStorage.setItem('afm_age_consent', 'true');
-                    } catch (e) { }
-                    modal.style.display = 'none';
-                    document.body.style.overflow = '';
-                });
-            }
-
-            if (btnDecline) {
-                btnDecline.addEventListener('click', function () {
-                    window.location.href = 'https://www.google.com';
-                });
-            }
+            
 
             /* --- Category Filtering Logic --- */
             const filterBtns = document.querySelectorAll(".filter-btn");
