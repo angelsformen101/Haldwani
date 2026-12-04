@@ -140,6 +140,18 @@
         return defaultType === 'call' ? 'Page Call Button' : 'Page WhatsApp Button';
     }
 
+    function getPageLocationName() {
+        const route = getNormalizedRoute().toLowerCase();
+        const seg = route.replace(/^locations\//, '').replace(/\.html?$/, '');
+        if (!seg || seg === 'index') return 'Haldwani & All Cities';
+        return seg.replace(/[-_]+/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+    }
+
+    function getFloatingWhatsAppMessage() {
+        const loc = getPageLocationName();
+        return `Hi, I am contacting for ${loc} call girl or escort girl service. Please share available profiles and details.`;
+    }
+
     // Update all Call & WhatsApp buttons across the page
     function updatePageButtons() {
         const numbers = getPageNumbers();
@@ -167,6 +179,15 @@
             const match = currentHref.match(/[?&]text=([^&]+)/);
             if (match) {
                 textParam = '?text=' + match[1];
+            } else {
+                const card = btn.closest('.card, .profile-card, .model-card, article');
+                const titleEl = card ? card.querySelector('.card-title, h2, h3, h4') : null;
+                const rawName = titleEl ? titleEl.textContent.split(':')[0].split('-')[0].trim() : '';
+                const loc = getPageLocationName();
+                const fallbackMsg = rawName
+                    ? `Hi, I am interested in booking ${rawName} in ${loc}. Please share availability and details.`
+                    : getFloatingWhatsAppMessage();
+                textParam = '?text=' + encodeURIComponent(fallbackMsg);
             }
             btn.setAttribute('href', 'https://wa.me/' + numbers.cleanWA + textParam);
             if (!btn.__hasTrackListener) {
@@ -296,7 +317,7 @@
         // Floating WhatsApp Button (Right Bottom)
         const waBtn = document.createElement('a');
         waBtn.className = 'ch-float-btn ch-float-wa floating-wa-btn';
-        waBtn.href = 'https://wa.me/' + numbers.cleanWA;
+        waBtn.href = 'https://wa.me/' + numbers.cleanWA + '?text=' + encodeURIComponent(getFloatingWhatsAppMessage());
         waBtn.target = '_blank';
         waBtn.rel = 'noopener noreferrer';
         waBtn.setAttribute('aria-label', 'Chat on WhatsApp');
@@ -334,7 +355,7 @@
             const callBtn = document.querySelector('.ch-float-call');
             if (callBtn) callBtn.href = 'tel:' + numbers.cleanCall;
             const waBtn = document.querySelector('.ch-float-wa');
-            if (waBtn) waBtn.href = 'https://wa.me/' + numbers.cleanWA;
+            if (waBtn) waBtn.href = 'https://wa.me/' + numbers.cleanWA + '?text=' + encodeURIComponent(getFloatingWhatsAppMessage());
         }
     });
 

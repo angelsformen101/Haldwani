@@ -852,10 +852,24 @@
                     </div>
                 </div>
 
+                <!-- Selected Pages Bulk Assignment Bar -->
+                <div id="selected-pages-bar" style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding: 14px 16px; margin-bottom: 16px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.03);">
+                    <div style="font-size: 0.88rem; color: var(--text-dim);">
+                        <strong id="selected-contact-count" style="color: #fff;">0</strong> page(s) selected
+                    </div>
+                    <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+                        <input type="text" id="selected-pages-call" class="form-control" placeholder="Call Number (e.g. +910000000000)" style="width: 210px; padding: 7px 10px; font-size: 0.85rem;">
+                        <input type="text" id="selected-pages-wa" class="form-control" placeholder="WhatsApp Number (e.g. 910000000000)" style="width: 220px; padding: 7px 10px; font-size: 0.85rem;">
+                        <button type="button" id="btn-apply-selected-pages" class="btn-red" style="padding: 8px 14px; font-size: 0.82rem;">Apply to Selected Pages</button>
+                        <button type="button" id="btn-reset-selected-pages" class="btn-outline" style="padding: 8px 12px; font-size: 0.82rem;">Reset Selected</button>
+                    </div>
+                </div>
+
                 <div class="table-responsive">
                     <table class="data-table" id="pages-contact-table">
                         <thead>
                             <tr>
+                                <th style="width: 42px; text-align: center;"><input type="checkbox" id="select-all-contact-pages" title="Select all pages" style="cursor: pointer;"></th>
                                 <th>Page Route</th>
                                 <th>Call Number</th>
                                 <th>WhatsApp Number</th>
@@ -1353,6 +1367,17 @@
             renderAnalytics();
         }
 
+        let selectedContactRoutes = new Set();
+
+        function updateSelectedContactCount() {
+            const countEl = document.getElementById('selected-contact-count');
+            if (countEl) countEl.textContent = selectedContactRoutes.size;
+            const allCb = document.getElementById('select-all-contact-pages');
+            if (allCb) {
+                allCb.checked = ALL_PAGES.length > 0 && selectedContactRoutes.size === ALL_PAGES.length;
+            }
+        }
+
         // Render Pages Table
         function renderPagesTable() {
             const tbody = document.getElementById('pages-tbody');
@@ -1363,9 +1388,13 @@
                 const customCall = pageEntry.call || '';
                 const customWA = pageEntry.whatsapp || '';
                 const isCustom = Boolean(customCall.trim() || customWA.trim());
+                const isChecked = selectedContactRoutes.has(page.route) ? 'checked' : '';
 
                 const tr = document.createElement('tr');
                 tr.innerHTML = `
+                    <td style="text-align: center;">
+                        <input type="checkbox" class="select-contact-page-cb" data-route="${page.route}" ${isChecked} style="cursor: pointer;">
+                    </td>
                     <td>
                         <strong style="color: #fff;">${page.title}</strong><br>
                         <span style="font-size: 0.78rem; color: #64748b;">${page.route}</span>
@@ -1388,6 +1417,16 @@
                 `;
                 tbody.appendChild(tr);
             });
+
+            tbody.querySelectorAll('.select-contact-page-cb').forEach(cb => {
+                cb.addEventListener('change', function() {
+                    const r = cb.getAttribute('data-route');
+                    if (cb.checked) selectedContactRoutes.add(r);
+                    else selectedContactRoutes.delete(r);
+                    updateSelectedContactCount();
+                });
+            });
+            updateSelectedContactCount();
 
             // Bind single row saves
             tbody.querySelectorAll('.btn-save-row').forEach(b => {
@@ -1414,6 +1453,56 @@
                 });
             });
         }
+
+        // Select All / Apply / Reset Selected Contact Pages
+        document.getElementById('select-all-contact-pages').addEventListener('change', function(e) {
+            if (e.target.checked) {
+                ALL_PAGES.forEach(p => selectedContactRoutes.add(p.route));
+            } else {
+                selectedContactRoutes.clear();
+            }
+            renderPagesTable();
+        });
+
+        document.getElementById('btn-apply-selected-pages').addEventListener('click', function() {
+            if (selectedContactRoutes.size === 0) {
+                notify('Please select at least one page to update.', true);
+                return;
+            }
+            const sCall = document.getElementById('selected-pages-call').value.trim();
+            const sWA = document.getElementById('selected-pages-wa').value.trim();
+            if (!sCall && !sWA) {
+                notify('Please enter a Call Number or WhatsApp Number to apply.', true);
+                return;
+            }
+            const count = selectedContactRoutes.size;
+            selectedContactRoutes.forEach(route => {
+                const prev = currentConfig.pages[route] || {};
+                currentConfig.pages[route] = {
+                    call: sCall || prev.call || '',
+                    whatsapp: sWA || prev.whatsapp || ''
+                };
+            });
+            selectedContactRoutes.clear();
+            saveConfigToStorage();
+            renderPagesTable();
+            notify(`Applied contact numbers to ${count} selected page(s)!`);
+        });
+
+        document.getElementById('btn-reset-selected-pages').addEventListener('click', function() {
+            if (selectedContactRoutes.size === 0) {
+                notify('Please select at least one page to reset.', true);
+                return;
+            }
+            const count = selectedContactRoutes.size;
+            selectedContactRoutes.forEach(route => {
+                delete currentConfig.pages[route];
+            });
+            selectedContactRoutes.clear();
+            saveConfigToStorage();
+            renderPagesTable();
+            notify(`Reset ${count} selected page(s) back to master defaults!`);
+        });
 
         // Save Master
         document.getElementById('btn-save-master').addEventListener('click', function() {
