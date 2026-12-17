@@ -725,6 +725,21 @@
 }
 
 </style>
+<style id="sitewide-responsive-polish">
+  html { overflow-x: clip; max-width: 100%; }
+  body { overflow-x: clip; max-width: 100%; }
+  img, video, svg { max-width: 100%; }
+  .portal-header h1 { font-size: clamp(1.45rem, 1.1rem + 1.8vw, 2.4rem); }
+  .grid-2, .civic-grid, .rules-grid, .faq-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+  .civic-table { width: 100%; min-width: 0 !important; }
+  @media (max-width: 600px) {
+    header { padding: 10px 14px; }
+    .portal-header { padding: 2.25rem 1rem 1.5rem; }
+    .slate-box, .civic-card { padding: 1.15rem; }
+    .civic-table th, .civic-table td { padding: 8px 10px; font-size: 0.82rem; word-break: break-word; }
+    .footer-grid { grid-template-columns: minmax(0, 1fr) !important; gap: 22px; }
+  }
+</style>
 </head>
 <body>
 <!-- 18+ Adult Content Moving Warning Bar -->

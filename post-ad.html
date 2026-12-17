@@ -851,6 +851,21 @@
             }
         }
     </style>
+<style id="sitewide-responsive-polish">
+  html { overflow-x: clip; max-width: 100%; }
+  body { overflow-x: clip; max-width: 100%; }
+  img, video, svg { max-width: 100%; }
+  .post-ad-hero h1 { font-size: clamp(1.45rem, 1.1rem + 2vw, 2.3rem); }
+  @media (max-width: 640px) {
+    header { padding: 10px 14px; }
+    .form-card { padding: 1.15rem; }
+    .quick-contact-box { flex-direction: column; align-items: stretch; gap: 12px; padding: 1.15rem; }
+    .quick-contact-actions { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+    .quick-contact-actions a { width: 100%; text-align: center; justify-content: center; box-sizing: border-box; }
+    .modal-content { width: calc(100% - 24px) !important; padding: 1.25rem !important; }
+    .footer-grid { grid-template-columns: minmax(0, 1fr) !important; gap: 22px; }
+  }
+</style>
 </head>
 <body>
 <!-- 18+ Adult Content Moving Warning Bar -->

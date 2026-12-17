@@ -746,6 +746,19 @@
             }
         }
     </style>
+<style id="sitewide-responsive-polish">
+  html { overflow-x: clip; max-width: 100%; }
+  body { overflow-x: clip; max-width: 100%; }
+  img, video, svg { max-width: 100%; }
+  @media (max-width: 768px) {
+    .dash-header, .topbar { flex-wrap: wrap; gap: 10px; padding: 12px 14px !important; }
+    .bulk-bar, .contacts-actions, .toolbar, .filter-bar { flex-wrap: wrap; gap: 8px; }
+    .stats-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)) !important; }
+    .dash-container, main { padding: 14px !important; }
+    .modal-card, .modal-content, .login-box { width: calc(100% - 24px) !important; max-width: 440px !important; padding: 1.25rem !important; }
+    .data-table { font-size: 0.82rem; }
+  }
+</style>
 </head>
 <body>
 

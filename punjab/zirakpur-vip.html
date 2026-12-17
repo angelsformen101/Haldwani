@@ -1170,19 +1170,69 @@
   body { overflow-x: clip; }
   .hero h1 { font-size: clamp(1.55rem, 1.1rem + 2.2vw, 2.55rem); line-height: 1.22; }
   .card-img-wrapper { aspect-ratio: 4 / 5; }
+  #profile-grid, .section-title { scroll-margin-top: 115px; }
+  .card-img-wrapper img { object-fit: cover; object-position: top center; }
+  .card-content { min-width: 0; }
+  .btn-round { flex-shrink: 0; }
+  @media (max-width: 650px) {
+    .card-img-wrapper { width: 100%; height: auto; aspect-ratio: 4 / 5; max-height: 340px; margin-bottom: 15px; }
+  }
   .card-actions-round a, .btn, .filter-btn, .location-item { min-block-size: 44px; min-inline-size: 44px; }
   .logo-wrap img.logo-img { border-radius: 8px; }
   .footer-brand-svg { display: block; max-width: 210px; height: auto; margin-bottom: 12px; }
 
-  /* Layout V3: Full-Width Card Showcase + Horizontal Trust Bento Row */
+  /* Layout V3: Vertical Portrait Card Grid + Horizontal Trust Bento Row */
   body.layout-v3 { background-color: #0b0e16; }
   body.layout-v3 main.container { display: grid; grid-template-columns: minmax(0, 1fr); max-width: 1180px; }
   body.layout-v3 .profile-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 275px), 1fr)); gap: 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 275px), 1fr));
+    gap: 22px;
+    align-items: stretch;
   }
   body.layout-v3 .card {
     background: linear-gradient(160deg, rgba(30, 34, 52, 0.92), rgba(16, 19, 30, 0.96));
-    border: 1px solid rgba(255, 42, 109, 0.28); border-radius: 18px; backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 42, 109, 0.28);
+    border-radius: 18px;
+    backdrop-filter: blur(8px);
+    flex-direction: column;
+    padding: 14px;
+    min-height: 0;
+    height: 100%;
+    overflow: hidden;
+  }
+  body.layout-v3 .card-img-wrapper {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    height: auto;
+    max-height: 320px;
+    margin-bottom: 14px;
+    flex-shrink: 0;
+  }
+  body.layout-v3 .card-content {
+    width: 100%;
+    padding-left: 0;
+    min-width: 0;
+  }
+  body.layout-v3 .card-title {
+    padding-right: 0;
+    margin-top: 2px;
+    -webkit-line-clamp: 2;
+    font-size: 1.05rem;
+    line-height: 1.38;
+  }
+  body.layout-v3 .vip-badge {
+    top: 10px;
+    right: 14px;
+    border-radius: 6px;
+    border: 1px solid var(--card-border);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+  }
+  body.layout-v3 .card-actions-round {
+    width: 100%;
+    justify-content: flex-end;
+    margin-top: auto;
+    padding-top: 10px;
   }
   body.layout-v3 aside.sidebar {
     display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
@@ -1265,6 +1315,32 @@
             }
         }
     </style>
+<style id="sitewide-responsive-polish">
+  html { overflow-x: clip; max-width: 100%; }
+  body { overflow-x: clip; max-width: 100%; }
+  img, video, svg { max-width: 100%; }
+  .hero h1, .hero-content h1 { font-size: clamp(1.5rem, 1.05rem + 2.3vw, 2.75rem); line-height: 1.22; word-break: break-word; }
+  .hero p, .hero-content p { font-size: clamp(0.92rem, 0.85rem + 0.65vw, 1.2rem); line-height: 1.55; }
+  .locations-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 135px), 1fr)) !important; }
+  .container > * { min-width: 0; }
+  .search-wrapper input, #search-input { max-width: 100%; box-sizing: border-box; }
+  @media (max-width: 1024px) {
+    .container { grid-template-columns: minmax(0, 1fr) !important; }
+  }
+  @media (max-width: 768px) {
+    header { padding: 10px 14px; }
+    .logo { font-size: 17px; min-width: 0; }
+    .popular-tag { white-space: normal !important; max-width: 100%; text-align: center; line-height: 1.35; }
+    .local-seo-content { padding: 22px 16px; }
+    .category-filters { padding: 0 12px; gap: 10px; }
+    .filter-btn { padding: 9px 16px; font-size: 0.86rem; }
+  }
+  @media (max-width: 650px) {
+    .video-hero { height: auto; min-height: 310px; padding: 38px 14px; box-sizing: border-box; width: 100%; }
+    .hero-content { width: 100%; box-sizing: border-box; padding: 12px; }
+    .footer-grid { grid-template-columns: minmax(0, 1fr) !important; gap: 24px; }
+  }
+</style>
 </head>
 <body class="layout-v3" data-layout="v3">
 <!-- 18+ Adult Content Moving Warning Bar -->
