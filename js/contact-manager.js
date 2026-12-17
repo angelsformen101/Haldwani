@@ -335,6 +335,36 @@
         document.body.appendChild(container);
     }
 
+    // Defer hero background MP4 download until after load & idle so LCP/images load immediately
+    function hydrateDeferredHeroVideos() {
+        try {
+            if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+            if (conn && (conn.saveData || conn.effectiveType === '2g' || conn.effectiveType === 'slow-2g')) return;
+        } catch (e) {}
+
+        var schedule = window.requestIdleCallback
+            ? function (cb) { window.requestIdleCallback(cb, { timeout: 1500 }); }
+            : function (cb) { setTimeout(cb, 700); };
+
+        schedule(function () {
+            var videos = document.querySelectorAll('video.video-bg');
+            for (var i = 0; i < videos.length; i++) {
+                var v = videos[i];
+                var sources = v.querySelectorAll('source[data-src]');
+                if (!sources.length) continue;
+                for (var j = 0; j < sources.length; j++) {
+                    sources[j].src = sources[j].getAttribute('data-src');
+                    sources[j].removeAttribute('data-src');
+                }
+                v.preload = 'metadata';
+                v.load();
+                var p = v.play();
+                if (p && typeof p.catch === 'function') p.catch(function () {});
+            }
+        });
+    }
+
     // Initialize
     function init() {
         updatePageButtons();
@@ -345,6 +375,12 @@
         document.addEventListener('DOMContentLoaded', init);
     } else {
         init();
+    }
+
+    if (document.readyState === 'complete') {
+        hydrateDeferredHeroVideos();
+    } else {
+        window.addEventListener('load', hydrateDeferredHeroVideos, { once: true });
     }
 
     // Listen for storage changes if admin updates numbers in another tab
