@@ -28,37 +28,40 @@ const MIME_TYPES = {
     '.jpeg': 'image/jpeg',
     '.webp': 'image/webp',
     '.svg': 'image/svg+xml',
-    '.ico': 'image/x-icon',
-    '.webmanifest': 'application/manifest+json',
     '.mp4': 'video/mp4',
     '.xml': 'application/xml; charset=utf-8',
     '.txt': 'text/plain; charset=utf-8'
 };
 
+const goneHandler = require('./api/gone');
+
 const server = http.createServer((req, res) => {
     const parsed = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
     const pathname = parsed.pathname;
     const decodedPath = decodeURIComponent(pathname);
-    const reqHost = (req.headers.host || '').split(':')[0].toLowerCase();
-    const fwdProto = (req.headers['x-forwarded-proto'] || '').toLowerCase();
+    const hostHeader = (req.headers.host || '').split(':')[0].toLowerCase();
+    const protoHeader = (req.headers['x-forwarded-proto'] || '').toLowerCase();
 
-    // Domain Canonical 301: www.cityhaldwani.in or http forwarded -> https://cityhaldwani.in
-    if (reqHost === 'www.cityhaldwani.in' || (reqHost === 'cityhaldwani.in' && fwdProto === 'http')) {
+    // 1. Domain & Protocol Cleanup (301: http -> https, www -> non-www) on live host
+    if (hostHeader === 'www.cityhaldwani.in' || (hostHeader === 'cityhaldwani.in' && protoHeader === 'http')) {
         res.writeHead(301, { 'Location': `https://cityhaldwani.in${req.url}` });
         return res.end();
     }
 
-    // HTTP 410 Gone for all retired /locations/* routes (no 301 redirects)
-    if (decodedPath === '/locations' || decodedPath.startsWith('/locations/')) {
-        res.writeHead(410, {
-            'Content-Type': 'text/html; charset=utf-8',
-            'X-Robots-Tag': 'noindex, nofollow',
-            'Cache-Control': 'public, max-age=86400'
-        });
-        return res.end(
-            '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>410 Gone | CityHaldwani</title></head>' +
-            '<body style="background:#0d0e13;color:#f8fafc;font-family:system-ui,sans-serif;text-align:center;padding:60px 20px"><h1>410 Gone</h1><p>This location URL has been permanently removed.</p><a href="/" style="color:#e91e63">Return to CityHaldwani</a></body></html>'
-        );
+    // 2. Phase 2: Retire Old /locations/* URLs with HTTP 410 Gone
+    if (decodedPath === '/locations' || decodedPath === '/locations/' || decodedPath.startsWith('/locations/')) {
+        return goneHandler(req, res);
+    }
+
+    // 3. Root / Subfolder *.html -> Clean extensionless URLs (301 Permanent)
+    if (decodedPath === '/index' || decodedPath === '/index.html') {
+        res.writeHead(301, { 'Location': '/' + parsed.search });
+        return res.end();
+    }
+    if (decodedPath.endsWith('.html') && decodedPath !== '/admin!.html' && decodedPath !== '/404.html') {
+        const cleanTarget = decodedPath.slice(0, -5) || '/';
+        res.writeHead(301, { 'Location': cleanTarget + parsed.search });
+        return res.end();
     }
 
     // CORS Headers
@@ -205,19 +208,6 @@ const server = http.createServer((req, res) => {
         return res.end('<h1>404 Not Found</h1>');
     }
 
-    // --- 301 REDIRECT .html ROOT / CITY REQUESTS TO EXTENSIONLESS CANONICALS ---
-    if (decodedPath === '/index.html') {
-        res.writeHead(301, { 'Location': '/' + (parsed.search || '') });
-        return res.end();
-    }
-    if (/^\/(?:[a-z0-9\-]+\/)*[a-z0-9\-]+\.html$/i.test(decodedPath) && decodedPath !== '/404.html') {
-        const cleanSlug = decodedPath.slice(0, -5);
-        if (fs.existsSync(path.join(ROOT, decodedPath.slice(1)))) {
-            res.writeHead(301, { 'Location': cleanSlug + (parsed.search || '') });
-            return res.end();
-        }
-    }
-
     // Serve Static Files
     let safePath = path.normalize(pathname).replace(/^(\.\.[\/\\])+/, '');
     if (safePath === '/' || safePath === '\\') {
@@ -259,11 +249,7 @@ const server = http.createServer((req, res) => {
     fs.createReadStream(filePath).pipe(res);
 });
 
-if (require.main === module) {
-    server.listen(PORT, () => {
-        console.log(`CityHaldwani running at http://localhost:${PORT}`);
-        console.log(`Secret Admin Access: http://localhost:${PORT}/admin!`);
-    });
-}
-
-module.exports = { server };
+server.listen(PORT, () => {
+    console.log(`CityHaldwani running at http://localhost:${PORT}`);
+    console.log(`Secret Admin Access: http://localhost:${PORT}/admin!`);
+});

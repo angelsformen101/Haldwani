@@ -9,6 +9,10 @@ window.SITE_CONTACTS_CONFIG = {
       "call": "",
       "whatsapp": ""
     },
+    "index.html": {
+      "call": "",
+      "whatsapp": ""
+    },
     "uttarakhand/nainital-companions": {
       "call": "",
       "whatsapp": ""
@@ -37,7 +41,15 @@ window.SITE_CONTACTS_CONFIG = {
       "call": "",
       "whatsapp": ""
     },
-    "metros/bangalore-companions": {
+    "himachal/himachal-retreats": {
+      "call": "",
+      "whatsapp": ""
+    },
+    "himachal/manali-companions": {
+      "call": "",
+      "whatsapp": ""
+    },
+    "himachal/shimla-escort-guide": {
       "call": "",
       "whatsapp": ""
     },
@@ -45,11 +57,27 @@ window.SITE_CONTACTS_CONFIG = {
       "call": "",
       "whatsapp": ""
     },
-    "metros/chennai-outcalls": {
+    "punjab/ludhiana-service": {
       "call": "",
       "whatsapp": ""
     },
-    "himachal/himachal-retreats": {
+    "punjab/mohali-outcalls": {
+      "call": "",
+      "whatsapp": ""
+    },
+    "punjab/patiala-companions": {
+      "call": "",
+      "whatsapp": ""
+    },
+    "punjab/zirakpur-vip": {
+      "call": "",
+      "whatsapp": ""
+    },
+    "metros/bangalore-companions": {
+      "call": "",
+      "whatsapp": ""
+    },
+    "metros/chennai-outcalls": {
       "call": "",
       "whatsapp": ""
     },
@@ -65,47 +93,11 @@ window.SITE_CONTACTS_CONFIG = {
       "call": "",
       "whatsapp": ""
     },
-    "punjab/ludhiana-service": {
-      "call": "",
-      "whatsapp": ""
-    },
-    "himachal/manali-companions": {
-      "call": "",
-      "whatsapp": ""
-    },
-    "punjab/mohali-outcalls": {
-      "call": "",
-      "whatsapp": ""
-    },
-    "punjab/patiala-companions": {
-      "call": "",
-      "whatsapp": ""
-    },
     "metros/pune-companions": {
       "call": "",
       "whatsapp": ""
     },
-    "himachal/shimla-escort-guide": {
-      "call": "",
-      "whatsapp": ""
-    },
-    "punjab/zirakpur-vip": {
-      "call": "",
-      "whatsapp": ""
-    },
-    "post-ad": {
-      "call": "",
-      "whatsapp": ""
-    },
-    "support-helpdesk": {
-      "call": "",
-      "whatsapp": ""
-    },
-    "escort-safety-rules": {
-      "call": "",
-      "whatsapp": ""
-    },
-    "report-violations": {
+    "data-privacy": {
       "call": "",
       "whatsapp": ""
     },
@@ -113,7 +105,15 @@ window.SITE_CONTACTS_CONFIG = {
       "call": "",
       "whatsapp": ""
     },
-    "data-privacy": {
+    "report-violations": {
+      "call": "",
+      "whatsapp": ""
+    },
+    "escort-safety-rules": {
+      "call": "",
+      "whatsapp": ""
+    },
+    "support-helpdesk": {
       "call": "",
       "whatsapp": ""
     }

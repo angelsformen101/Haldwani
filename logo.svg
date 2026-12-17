@@ -1,17 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 52" width="240" height="52" role="img" aria-label="CityHaldwani Logo">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 56" width="250" height="56" role="img" aria-label="CityHaldwani">
   <defs>
-    <linearGradient id="lBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#181a24"/>
-      <stop offset="100%" stop-color="#0b0c10"/>
+    <linearGradient id="lBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#141925"/>
+      <stop offset="100%" stop-color="#0a0d14"/>
     </linearGradient>
-    <linearGradient id="lAcc" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#ff3b7f"/>
+    <linearGradient id="lGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ff2a6d"/>
       <stop offset="60%" stop-color="#e91e63"/>
-      <stop offset="100%" stop-color="#d4af37"/>
+      <stop offset="100%" stop-color="#fbbf24"/>
     </linearGradient>
   </defs>
-  <rect x="2" y="4" width="44" height="44" rx="12" fill="url(#lBg)" stroke="url(#lAcc)" stroke-width="2"/>
-  <path d="M10 38 L18 22 L23.5 31 L31 17 L39 38 Z" fill="url(#lAcc)" fill-opacity="0.2" stroke="url(#lAcc)" stroke-width="1.8" stroke-linejoin="round"/>
-  <circle cx="36" cy="13" r="2.2" fill="#d4af37"/>
-  <text x="58" y="33" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="22" font-weight="800" fill="#ffffff" letter-spacing="-0.4">City<tspan fill="#ff3b7f">Haldwani</tspan></text>
+  <rect x="3" y="4" width="48" height="48" rx="12" fill="url(#lBg)" stroke="url(#lGrad)" stroke-width="2"/>
+  <path d="M15 20 L21 12 L27 18 L33 12 L39 20 Z" fill="url(#lGrad)"/>
+  <path d="M24 27 A6.5 6.5 0 1 0 24 39" fill="none" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round"/>
+  <path d="M30 24 V42 M39 24 V42 M30 33 H39" fill="none" stroke="url(#lGrad)" stroke-width="3.2" stroke-linecap="round"/>
+  <text x="64" y="33" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="24" font-weight="800" fill="#ffffff" letter-spacing="-0.4">City<tspan fill="#ff2a6d">Haldwani</tspan></text>
+  <text x="65" y="46" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="8.5" font-weight="700" fill="#fbbf24" letter-spacing="2.2">VERIFIED DIRECTORY</text>
 </svg>

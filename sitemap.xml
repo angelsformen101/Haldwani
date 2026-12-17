@@ -1,171 +1,260 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://cityhaldwani.in/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://cityhaldwani.in/post-ad</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://cityhaldwani.in/support-helpdesk</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://cityhaldwani.in/escort-safety-rules</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://cityhaldwani.in/report-violations</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://cityhaldwani.in/user-agreement</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://cityhaldwani.in/data-privacy</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://cityhaldwani.in/city-logo.png</image:loc>
+      <image:title>CityHaldwani Verified Call Girls &amp; VIP Escort Service</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cityhaldwani.in/uttarakhand/nainital-companions</loc>
     <lastmod>2026-12-17</lastmod>
-    <changefreq>daily</changefreq>
+    <changefreq>weekly</changefreq>
     <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://cityhaldwani.in/city-logo.png</image:loc>
+      <image:title>Nainital Call Girls &amp; Verified Escort Service</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cityhaldwani.in/uttarakhand/bhimtal-service</loc>
     <lastmod>2026-12-17</lastmod>
-    <changefreq>daily</changefreq>
+    <changefreq>weekly</changefreq>
     <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://cityhaldwani.in/city-logo.png</image:loc>
+      <image:title>Bhimtal Call Girls &amp; Verified Escort Service</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cityhaldwani.in/uttarakhand/rudrapur-guide</loc>
     <lastmod>2026-12-17</lastmod>
-    <changefreq>daily</changefreq>
+    <changefreq>weekly</changefreq>
     <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://cityhaldwani.in/city-logo.png</image:loc>
+      <image:title>Rudrapur Call Girls &amp; Verified Escort Service</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cityhaldwani.in/uttarakhand/ramnagar-corbett</loc>
     <lastmod>2026-12-17</lastmod>
-    <changefreq>daily</changefreq>
+    <changefreq>weekly</changefreq>
     <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://cityhaldwani.in/city-logo.png</image:loc>
+      <image:title>Ramnagar Call Girls &amp; Verified Escort Service</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cityhaldwani.in/uttarakhand/dehradun-directory</loc>
     <lastmod>2026-12-17</lastmod>
-    <changefreq>daily</changefreq>
+    <changefreq>weekly</changefreq>
     <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://cityhaldwani.in/city-logo.png</image:loc>
+      <image:title>Dehradun Call Girls &amp; Verified Escort Service</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cityhaldwani.in/uttarakhand/mussoorie-hills</loc>
     <lastmod>2026-12-17</lastmod>
-    <changefreq>daily</changefreq>
+    <changefreq>weekly</changefreq>
     <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://cityhaldwani.in/city-logo.png</image:loc>
+      <image:title>Mussoorie Call Girls &amp; Verified Escort Service</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cityhaldwani.in/uttarakhand/rishikesh-stays</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://cityhaldwani.in/city-logo.png</image:loc>
+      <image:title>Rishikesh Call Girls &amp; Verified Escort Service</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cityhaldwani.in/himachal/himachal-retreats</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+    <image:image>
+      <image:loc>https://cityhaldwani.in/city-logo.png</image:loc>
+      <image:title>Himachal Call Girls &amp; Verified Escort Service</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cityhaldwani.in/himachal/manali-companions</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+    <image:image>
+      <image:loc>https://cityhaldwani.in/city-logo.png</image:loc>
+      <image:title>Manali Call Girls &amp; Verified Escort Service</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cityhaldwani.in/himachal/shimla-escort-guide</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+    <image:image>
+      <image:loc>https://cityhaldwani.in/city-logo.png</image:loc>
+      <image:title>Shimla Call Girls &amp; Verified Escort Service</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cityhaldwani.in/punjab/chandigarh-tricity</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+    <image:image>
+      <image:loc>https://cityhaldwani.in/city-logo.png</image:loc>
+      <image:title>Chandigarh Call Girls &amp; Verified Escort Service</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cityhaldwani.in/punjab/ludhiana-service</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+    <image:image>
+      <image:loc>https://cityhaldwani.in/city-logo.png</image:loc>
+      <image:title>Ludhiana Call Girls &amp; Verified Escort Service</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cityhaldwani.in/punjab/mohali-outcalls</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+    <image:image>
+      <image:loc>https://cityhaldwani.in/city-logo.png</image:loc>
+      <image:title>Mohali Call Girls &amp; Verified Escort Service</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cityhaldwani.in/punjab/patiala-companions</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+    <image:image>
+      <image:loc>https://cityhaldwani.in/city-logo.png</image:loc>
+      <image:title>Patiala Call Girls &amp; Verified Escort Service</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cityhaldwani.in/punjab/zirakpur-vip</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+    <image:image>
+      <image:loc>https://cityhaldwani.in/city-logo.png</image:loc>
+      <image:title>Zirakpur Call Girls &amp; Verified Escort Service</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cityhaldwani.in/metros/bangalore-companions</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://cityhaldwani.in/punjab/chandigarh-tricity</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://cityhaldwani.in/city-logo.png</image:loc>
+      <image:title>Bangalore Call Girls &amp; Verified Escort Service</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cityhaldwani.in/metros/chennai-outcalls</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://cityhaldwani.in/himachal/himachal-retreats</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://cityhaldwani.in/city-logo.png</image:loc>
+      <image:title>Chennai Call Girls &amp; Verified Escort Service</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cityhaldwani.in/metros/hyderabad-companions</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://cityhaldwani.in/city-logo.png</image:loc>
+      <image:title>Hyderabad Call Girls &amp; Verified Escort Service</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cityhaldwani.in/metros/indore-directory</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://cityhaldwani.in/city-logo.png</image:loc>
+      <image:title>Indore Call Girls &amp; Verified Escort Service</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cityhaldwani.in/metros/jaipur-concierge</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://cityhaldwani.in/punjab/ludhiana-service</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://cityhaldwani.in/himachal/manali-companions</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://cityhaldwani.in/punjab/mohali-outcalls</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://cityhaldwani.in/punjab/patiala-companions</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://cityhaldwani.in/city-logo.png</image:loc>
+      <image:title>Jaipur Call Girls &amp; Verified Escort Service</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cityhaldwani.in/metros/pune-companions</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://cityhaldwani.in/city-logo.png</image:loc>
+      <image:title>Pune Call Girls &amp; Verified Escort Service</image:title>
+    </image:image>
   </url>
   <url>
-    <loc>https://cityhaldwani.in/himachal/shimla-escort-guide</loc>
+    <loc>https://cityhaldwani.in/support-helpdesk</loc>
     <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <changefreq>monthly</changefreq>
+    <priority>0.70</priority>
   </url>
   <url>
-    <loc>https://cityhaldwani.in/punjab/zirakpur-vip</loc>
+    <loc>https://cityhaldwani.in/post-ad</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://cityhaldwani.in/escort-safety-rules</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.70</priority>
+  </url>
+  <url>
+    <loc>https://cityhaldwani.in/report-violations</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.70</priority>
+  </url>
+  <url>
+    <loc>https://cityhaldwani.in/user-agreement</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.50</priority>
+  </url>
+  <url>
+    <loc>https://cityhaldwani.in/data-privacy</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.50</priority>
   </url>
 </urlset>

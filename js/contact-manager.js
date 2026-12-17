@@ -11,16 +11,15 @@
     const STORAGE_KEY_CLICKS = 'hald_clicks_data';
     const SITE_NAME = 'CityHaldwani';
 
-    // Normalize current page route
+    // Normalize current page route (clean extensionless URL compatible with legacy keys)
     function getNormalizedRoute() {
         let path = window.location.pathname || '';
         if (path.length > 1 && path.endsWith('/')) {
             path = path.slice(0, -1);
         }
         let clean = path.split('/').filter(Boolean).join('/');
-        clean = clean.replace(/\.html$/i, '');
-        if (!clean || clean === 'index') return '/';
-        return clean;
+        if (!clean || clean === 'index' || clean === 'index.html') return 'index.html';
+        return clean.replace(/\.html$/i, '');
     }
 
     // Load active config (LocalStorage override > Script global > Hardcoded default)
@@ -54,7 +53,7 @@
 
         let pageCustom = null;
         if (config.pages) {
-            pageCustom = config.pages[route] || config.pages['/' + route] || (route === '/' ? config.pages['index.html'] : (config.pages[route + '.html'] || null));
+            pageCustom = config.pages[route] || config.pages[route + '.html'] || config.pages['/' + route] || (route === 'index.html' ? config.pages['/'] : null);
         }
 
         const callNum = (pageCustom && pageCustom.call && pageCustom.call.trim()) ? pageCustom.call.trim() : master.call;

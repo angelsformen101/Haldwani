@@ -1,16 +1,219 @@
+# ==============================================================================
 # Robots.txt for CityHaldwani (https://cityhaldwani.in)
+# Crawl directives for clean regional silos, 410 cleanup, and admin protection
+# ==============================================================================
+
+# General Search Engine Crawlers
 User-agent: *
 Allow: /
-Disallow: /admin
-Disallow: /admin/
+Allow: /locations/
+Allow: /uttarakhand/
+Allow: /himachal/
+Allow: /punjab/
+Allow: /metros/
+Allow: /public/
+Allow: /llms.txt
 Disallow: /admin!
 Disallow: /admin!/
+Disallow: /admin!.html
+Disallow: /admin
+Disallow: /admin/
 Disallow: /api/
-Disallow: /data_clicks.json
-Disallow: /_vercel/
-Disallow: /.git/
 Disallow: /*.py$
 Disallow: /scratch/
 Disallow: /*?*sort=
 
+# Major Search Engines (keep /locations/ crawlable so crawlers see HTTP 410 Gone)
+User-agent: Googlebot
+Allow: /
+Allow: /locations/
+Allow: /uttarakhand/
+Allow: /himachal/
+Allow: /punjab/
+Allow: /metros/
+Allow: /public/
+Allow: /llms.txt
+Disallow: /admin!
+Disallow: /admin!/
+Disallow: /admin!.html
+Disallow: /admin
+Disallow: /admin/
+Disallow: /api/
+
+User-agent: Googlebot-Image
+Disallow: /admin!
+Disallow: /admin!/
+Disallow: /admin!.html
+Disallow: /admin
+Disallow: /admin/
+Disallow: /api/
+Allow: /public/*.webp
+Allow: /public/*.png
+Allow: /public/*.jpg
+Allow: /city-logo.png
+Allow: /logo.png
+Allow: /favicon.webp
+
+User-agent: Googlebot-Video
+Disallow: /admin!
+Disallow: /admin!/
+Disallow: /admin!.html
+Disallow: /admin
+Disallow: /admin/
+Disallow: /api/
+Allow: /public/*.mp4
+
+User-agent: Bingbot
+Allow: /
+Allow: /locations/
+Allow: /uttarakhand/
+Allow: /himachal/
+Allow: /punjab/
+Allow: /metros/
+Allow: /public/
+Allow: /llms.txt
+Disallow: /admin!
+Disallow: /admin!/
+Disallow: /admin!.html
+Disallow: /admin
+Disallow: /admin/
+Disallow: /api/
+
+User-agent: Applebot
+Allow: /
+Allow: /locations/
+Allow: /uttarakhand/
+Allow: /himachal/
+Allow: /punjab/
+Allow: /metros/
+Allow: /llms.txt
+Disallow: /admin!
+Disallow: /admin!/
+Disallow: /admin!.html
+Disallow: /admin
+Disallow: /admin/
+Disallow: /api/
+
+User-agent: DuckDuckBot
+Allow: /
+Allow: /locations/
+Allow: /uttarakhand/
+Allow: /himachal/
+Allow: /punjab/
+Allow: /metros/
+Allow: /llms.txt
+Disallow: /admin!
+Disallow: /admin!/
+Disallow: /admin!.html
+Disallow: /admin
+Disallow: /admin/
+Disallow: /api/
+
+User-agent: YandexBot
+Allow: /
+Allow: /locations/
+Allow: /uttarakhand/
+Allow: /himachal/
+Allow: /punjab/
+Allow: /metros/
+Allow: /llms.txt
+Disallow: /admin!
+Disallow: /admin!/
+Disallow: /admin!.html
+Disallow: /admin
+Disallow: /admin/
+Disallow: /api/
+
+# AI, LLM & Answer Engine Crawlers
+User-agent: GPTBot
+Allow: /
+Allow: /locations/
+Allow: /uttarakhand/
+Allow: /himachal/
+Allow: /punjab/
+Allow: /metros/
+Allow: /llms.txt
+Disallow: /admin!
+Disallow: /admin!/
+Disallow: /admin!.html
+Disallow: /admin
+Disallow: /admin/
+Disallow: /api/
+
+User-agent: ChatGPT-User
+Allow: /
+Allow: /locations/
+Allow: /uttarakhand/
+Allow: /himachal/
+Allow: /punjab/
+Allow: /metros/
+Allow: /llms.txt
+Disallow: /admin!
+Disallow: /admin!/
+Disallow: /admin!.html
+Disallow: /admin
+Disallow: /admin/
+Disallow: /api/
+
+User-agent: ClaudeBot
+Allow: /
+Allow: /locations/
+Allow: /uttarakhand/
+Allow: /himachal/
+Allow: /punjab/
+Allow: /metros/
+Allow: /llms.txt
+Disallow: /admin!
+Disallow: /admin!/
+Disallow: /admin!.html
+Disallow: /admin
+Disallow: /admin/
+Disallow: /api/
+
+User-agent: Claude-Web
+Allow: /
+Allow: /locations/
+Allow: /uttarakhand/
+Allow: /himachal/
+Allow: /punjab/
+Allow: /metros/
+Allow: /llms.txt
+Disallow: /admin!
+Disallow: /admin!/
+Disallow: /admin!.html
+Disallow: /admin
+Disallow: /admin/
+Disallow: /api/
+
+User-agent: PerplexityBot
+Allow: /
+Allow: /locations/
+Allow: /uttarakhand/
+Allow: /himachal/
+Allow: /punjab/
+Allow: /metros/
+Allow: /llms.txt
+Disallow: /admin!
+Disallow: /admin!/
+Disallow: /admin!.html
+Disallow: /admin
+Disallow: /admin/
+Disallow: /api/
+
+User-agent: Google-Extended
+Allow: /
+Allow: /locations/
+Allow: /uttarakhand/
+Allow: /himachal/
+Allow: /punjab/
+Allow: /metros/
+Allow: /llms.txt
+Disallow: /admin!
+Disallow: /admin!/
+Disallow: /admin!.html
+Disallow: /admin
+Disallow: /admin/
+Disallow: /api/
+
+# Sitemap Directives
 Sitemap: https://cityhaldwani.in/sitemap.xml

@@ -1,35 +1,38 @@
 # ==============================================================================
-# Apache / LiteSpeed / cPanel Configuration for CityHaldwani.in
+# Apache / LiteSpeed / cPanel Configuration for CityHaldwani (https://cityhaldwani.in)
 # ==============================================================================
 
 RewriteEngine On
 
-# 1. Domain Canonical 301 Redirects: http:// and www. -> https://cityhaldwani.in
-RewriteCond %{HTTPS} off [OR]
+# 1. Domain & Protocol Cleanup (301 Permanent: http -> https, www -> non-www)
+RewriteCond %{HTTPS} !=on [OR]
 RewriteCond %{HTTP_HOST} ^www\.cityhaldwani\.in$ [NC]
 RewriteRule ^(.*)$ https://cityhaldwani.in/$1 [R=301,L]
 
-# 2. HTTP 410 Gone for all retired /locations/* URLs (crawlable for index removal)
+# 2. Phase 2: Retire Old /locations/* URLs with HTTP 410 Gone
 RewriteRule ^locations(/.*)?$ - [G,L]
 
-# 3. Secret Admin Access & Block Direct /admin Access
+# 3. Secret Admin Access: Only /admin! or /admin!/ serves admin!.html
 RewriteRule ^admin!/?$ admin!.html [L]
-RewriteRule ^admin(/.*)?$ /404 [R=404,L]
-RewriteRule ^admin!\.html$ /404 [R=404,L]
 
-# 4. 301 Redirect .html Root & Regional Requests -> Extensionless Clean URLs
+# 4. Block direct access to /admin, /admin/, /admin/*, and /admin!.html
+RewriteRule ^admin(/.*)?$ /404.html [R=404,L]
+RewriteRule ^admin!\.html$ /404.html [R=404,L]
+
+# 5. Clean URLs: 301 redirect external *.html requests to extensionless URLs
 RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
-RewriteRule ^index\.html$ https://cityhaldwani.in/ [R=301,L]
+RewriteRule ^index\.html$ / [R=301,L]
 
-RewriteCond %{THE_REQUEST} \s/+((?:[a-z0-9\-]+/)*[a-z0-9\-]+)\.html[\s?] [NC]
-RewriteRule ^(.+)\.html$ https://cityhaldwani.in/%1 [R=301,L]
+RewriteCond %{THE_REQUEST} \s/+([^\s?]+)\.html[\s?] [NC]
+RewriteCond %{REQUEST_URI} !^/admin!\.html$ [NC]
+RewriteCond %{REQUEST_URI} !^/404\.html$ [NC]
+RewriteRule ^(.+)\.html$ /$1 [R=301,L]
 
-# 5. Internal Clean URL Mapping: serve matching .html silently on extensionless paths
+# 6. Internally serve .html files for clean extensionless URLs (root & regional folders)
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteCond %{REQUEST_FILENAME}.html -f
-RewriteRule ^(.+?)/?$ $1.html [L]
+RewriteRule ^(.*)$ $1.html [L]
 
-# 6. Custom Error Document
+# 7. Custom Error Documents
 ErrorDocument 404 /404.html
-ErrorDocument 410 /api/gone.js
