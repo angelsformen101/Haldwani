@@ -53,10 +53,14 @@
             #sec-privacy-shield {
                 position: fixed !important;
                 top: 0 !important;
+                right: 0 !important;
+                bottom: 0 !important;
                 left: 0 !important;
                 width: 100vw !important;
                 height: 100vh !important;
-                background: #000000 !important;
+                background: rgba(0, 0, 0, 0.96) !important;
+                backdrop-filter: blur(24px) !important;
+                -webkit-backdrop-filter: blur(24px) !important;
                 z-index: 2147483647 !important;
                 display: none;
                 pointer-events: none !important;
@@ -71,28 +75,40 @@
         (document.head || document.documentElement).appendChild(style);
     }
 
+    // Detect touch / mobile browsers so system UI, keyboards, and scrolling never trigger lockups
+    function isMobileOrTouch() {
+        try {
+            if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) return true;
+        } catch (e) {}
+        return ('ontouchstart' in window && window.innerWidth <= 1024);
+    }
+
     // 2. DOM Privacy Shield Elements
     var shieldElem = null;
     function getPrivacyShield() {
         if (!shieldElem) {
             shieldElem = document.getElementById('sec-privacy-shield');
-            if (!shieldElem && document.body) {
-                shieldElem = document.createElement('div');
-                shieldElem.id = 'sec-privacy-shield';
-                shieldElem.setAttribute('aria-hidden', 'true');
-                document.body.appendChild(shieldElem);
+            if (!shieldElem) {
+                var host = document.documentElement || document.body;
+                if (host) {
+                    shieldElem = document.createElement('div');
+                    shieldElem.id = 'sec-privacy-shield';
+                    shieldElem.setAttribute('aria-hidden', 'true');
+                    host.appendChild(shieldElem);
+                }
             }
         }
         return shieldElem;
     }
 
     function showShield() {
+        if (isMobileOrTouch()) {
+            hideShield();
+            return;
+        }
         var shield = getPrivacyShield();
         if (shield) {
             shield.classList.add('active');
-        }
-        if (document.body) {
-            document.body.style.filter = 'blur(28px)';
         }
     }
 
@@ -101,8 +117,8 @@
         if (shield) {
             shield.classList.remove('active');
         }
-        if (document.body) {
-            document.body.style.filter = 'none';
+        if (document.body && document.body.style.filter) {
+            document.body.style.filter = '';
         }
     }
 
@@ -227,34 +243,34 @@
         }
     }, { capture: true });
 
-    // 5. Anti-Screenshot Protection: Window Blur & Visibility Guard
-    // When Snipping Tool (Win+Shift+S), Mac screenshot overlay, or mobile screenshot activates,
-    // window immediately loses focus (blur) or visibility changes.
-    window.addEventListener('blur', function () {
-        showShield();
-    });
-
-    window.addEventListener('focus', function () {
-        setTimeout(hideShield, 120);
-    });
+    // 5. Anti-Screenshot Protection: Desktop Visibility Guard (Safe for Mobile & Desktop Toolbars)
+    // Never blur/blackout on window.blur or mobile resize (prevents keyboard, toolbar, and scroll lockups).
+    window.addEventListener('focus', hideShield);
+    window.addEventListener('pageshow', hideShield);
 
     document.addEventListener('visibilitychange', function () {
-        if (document.visibilityState === 'hidden') {
+        if (document.visibilityState === 'hidden' && !isMobileOrTouch()) {
             showShield();
         } else {
-            setTimeout(hideShield, 120);
+            hideShield();
         }
     });
 
-    // 6. DevTools Dimension Guard
-    function checkDevTools() {
-        var widthDiff = window.outerWidth - window.innerWidth;
-        var heightDiff = window.outerHeight - window.innerHeight;
-        if (widthDiff > 160 || heightDiff > 160) {
-            showShield();
+    // Guarantee recovery on any active user interaction if a shield was triggered
+    ['pointerdown', 'touchstart', 'scroll'].forEach(function (evt) {
+        window.addEventListener(evt, function () {
+            if (shieldElem && shieldElem.classList.contains('active') && document.visibilityState !== 'hidden') {
+                hideShield();
+            }
+        }, { passive: true, capture: true });
+    });
+
+    // 6. Keep clean state on resize (do not run outerHeight-innerHeight threshold on viewports, which breaks mobile keyboards/zoom)
+    window.addEventListener('resize', function () {
+        if (isMobileOrTouch()) {
+            hideShield();
         }
-    }
-    window.addEventListener('resize', checkDevTools);
+    });
 
     // Disable Console Logging to prevent inspect data scraping
     try {
