@@ -18,7 +18,8 @@
             path = path.slice(0, -1);
         }
         let clean = path.split('/').filter(Boolean).join('/');
-        if (!clean || clean === 'index.html') return 'index.html';
+        clean = clean.replace(/\.html$/i, '');
+        if (!clean || clean === 'index') return '/';
         return clean;
     }
 
@@ -53,7 +54,7 @@
 
         let pageCustom = null;
         if (config.pages) {
-            pageCustom = config.pages[route] || config.pages['/' + route] || (route === 'index.html' ? config.pages['/'] : null);
+            pageCustom = config.pages[route] || config.pages['/' + route] || (route === '/' ? config.pages['index.html'] : (config.pages[route + '.html'] || null));
         }
 
         const callNum = (pageCustom && pageCustom.call && pageCustom.call.trim()) ? pageCustom.call.trim() : master.call;

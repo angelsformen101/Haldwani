@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 52" width="240" height="52" role="img" aria-label="CityHaldwani Logo">
+  <defs>
+    <linearGradient id="lBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#181a24"/>
+      <stop offset="100%" stop-color="#0b0c10"/>
+    </linearGradient>
+    <linearGradient id="lAcc" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff3b7f"/>
+      <stop offset="60%" stop-color="#e91e63"/>
+      <stop offset="100%" stop-color="#d4af37"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="4" width="44" height="44" rx="12" fill="url(#lBg)" stroke="url(#lAcc)" stroke-width="2"/>
+  <path d="M10 38 L18 22 L23.5 31 L31 17 L39 38 Z" fill="url(#lAcc)" fill-opacity="0.2" stroke="url(#lAcc)" stroke-width="1.8" stroke-linejoin="round"/>
+  <circle cx="36" cy="13" r="2.2" fill="#d4af37"/>
+  <text x="58" y="33" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="22" font-weight="800" fill="#ffffff" letter-spacing="-0.4">City<tspan fill="#ff3b7f">Haldwani</tspan></text>
+</svg>

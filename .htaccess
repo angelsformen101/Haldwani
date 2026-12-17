@@ -1,21 +1,35 @@
 # ==============================================================================
-# Apache / LiteSpeed / cPanel Configuration for CityHaldwani
+# Apache / LiteSpeed / cPanel Configuration for CityHaldwani.in
 # ==============================================================================
 
 RewriteEngine On
 
-# 1. Secret Admin Access: Only /admin! or /admin!/ serves the admin panel
+# 1. Domain Canonical 301 Redirects: http:// and www. -> https://cityhaldwani.in
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^www\.cityhaldwani\.in$ [NC]
+RewriteRule ^(.*)$ https://cityhaldwani.in/$1 [R=301,L]
+
+# 2. HTTP 410 Gone for all retired /locations/* URLs (crawlable for index removal)
+RewriteRule ^locations(/.*)?$ - [G,L]
+
+# 3. Secret Admin Access & Block Direct /admin Access
 RewriteRule ^admin!/?$ admin!.html [L]
+RewriteRule ^admin(/.*)?$ /404 [R=404,L]
+RewriteRule ^admin!\.html$ /404 [R=404,L]
 
-# 2. Block direct access to /admin, /admin/, and /admin/*
-RewriteRule ^admin(/.*)?$ /404.html [R=404,L]
-RewriteRule ^admin!\.html$ /404.html [R=404,L]
+# 4. 301 Redirect .html Root & Regional Requests -> Extensionless Clean URLs
+RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
+RewriteRule ^index\.html$ https://cityhaldwani.in/ [R=301,L]
 
-# 3. Clean URLs: Serve .html file if existing without showing .html in URL
+RewriteCond %{THE_REQUEST} \s/+((?:[a-z0-9\-]+/)*[a-z0-9\-]+)\.html[\s?] [NC]
+RewriteRule ^(.+)\.html$ https://cityhaldwani.in/%1 [R=301,L]
+
+# 5. Internal Clean URL Mapping: serve matching .html silently on extensionless paths
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteCond %{REQUEST_FILENAME}.html -f
-RewriteRule ^(.*)$ $1.html [L]
+RewriteRule ^(.+?)/?$ $1.html [L]
 
-# 4. Custom Error Documents
+# 6. Custom Error Document
 ErrorDocument 404 /404.html
+ErrorDocument 410 /api/gone.js

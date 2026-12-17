@@ -2,25 +2,33 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
   "trailingSlash": false,
-  "rewrites": [
-    {
-      "source": "/admin!",
-      "destination": "/admin!.html"
-    },
-    {
-      "source": "/admin!/",
-      "destination": "/admin!.html"
-    },
-    {
-      "source": "/post-ad",
-      "destination": "/post-ad.html"
-    },
-    {
-      "source": "/post-ad/",
-      "destination": "/post-ad.html"
-    }
-  ],
   "redirects": [
+    {
+      "source": "/:path(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.cityhaldwani.in"
+        }
+      ],
+      "destination": "https://cityhaldwani.in/:path",
+      "statusCode": 301
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/:page(post-ad|support-helpdesk|escort-safety-rules|report-violations|user-agreement|data-privacy).html",
+      "destination": "/:page",
+      "statusCode": 301
+    },
+    {
+      "source": "/:region(uttarakhand|himachal|punjab|metros)/:slug.html",
+      "destination": "/:region/:slug",
+      "statusCode": 301
+    },
     {
       "source": "/admin",
       "destination": "/404",
@@ -37,45 +45,45 @@
       "statusCode": 404
     }
   ],
-  "headers": [
+  "rewrites": [
+    {
+      "source": "/locations",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/locations/(.*)",
+      "destination": "/api/gone"
+    },
     {
       "source": "/admin!",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
+      "destination": "/admin!.html"
     },
     {
       "source": "/admin!/",
+      "destination": "/admin!.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)\\.(webp|png|jpg|jpeg|gif|svg|ico|css|webmanifest)",
       "headers": [
         {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
         }
       ]
     },
     {
-      "source": "/admin!.html",
+      "source": "/js/(.*)\\.js",
       "headers": [
         {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
         }
       ]
     },
     {
-      "source": "/admin",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/admin/(.*)",
+      "source": "/admin(.*)",
       "headers": [
         {
           "key": "X-Robots-Tag",
@@ -89,6 +97,23 @@
         {
           "key": "X-Robots-Tag",
           "value": "noindex, nofollow, noarchive"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
         }
       ]
     }

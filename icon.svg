@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="CityHaldwani Emblem">
+  <defs>
+    <linearGradient id="chBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#171923"/>
+      <stop offset="100%" stop-color="#0b0c10"/>
+    </linearGradient>
+    <linearGradient id="chAccent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff3b7f"/>
+      <stop offset="55%" stop-color="#e91e63"/>
+      <stop offset="100%" stop-color="#d4af37"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#chBg)"/>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="url(#chAccent)" stroke-width="2.2" stroke-opacity="0.85"/>
+  <!-- Stylized Kumaon peak + CH monogram -->
+  <path d="M12 46 L23 24 L31 37 L41 18 L52 46 Z" fill="url(#chAccent)" fill-opacity="0.16" stroke="url(#chAccent)" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M27 25.5 C27 23.2 29.8 22 32 24.4 C34.2 22 37 23.2 37 25.5 C37 29.2 32 32.8 32 32.8 C32 32.8 27 29.2 27 25.5 Z" fill="#ff3b7f"/>
+  <circle cx="48" cy="16" r="2.8" fill="#d4af37"/>
+</svg>

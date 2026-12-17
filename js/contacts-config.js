@@ -1,39 +1,121 @@
 // Master Contacts Configuration for CityHaldwani
-// Generated and managed via CityHaldwani Admin Panel
 window.SITE_CONTACTS_CONFIG = {
   "master": {
     "call": "+910000000000",
     "whatsapp": "910000000000"
   },
   "pages": {
-    "/": { "call": "", "whatsapp": "" },
-    "index.html": { "call": "", "whatsapp": "" },
-    "data-privacy.html": { "call": "", "whatsapp": "" },
-    "user-agreement.html": { "call": "", "whatsapp": "" },
-    "report-violations.html": { "call": "", "whatsapp": "" },
-    "escort-safety-rules.html": { "call": "", "whatsapp": "" },
-    "support-helpdesk.html": { "call": "", "whatsapp": "" },
-    "locations/bangalore.html": { "call": "", "whatsapp": "" },
-    "locations/bhimtal.html": { "call": "", "whatsapp": "" },
-    "locations/chandigarh.html": { "call": "", "whatsapp": "" },
-    "locations/chennai.html": { "call": "", "whatsapp": "" },
-    "locations/dehradun.html": { "call": "", "whatsapp": "" },
-    "locations/haldwani.html": { "call": "", "whatsapp": "" },
-    "locations/himachal.html": { "call": "", "whatsapp": "" },
-    "locations/hyderabad.html": { "call": "", "whatsapp": "" },
-    "locations/indore.html": { "call": "", "whatsapp": "" },
-    "locations/jaipur.html": { "call": "", "whatsapp": "" },
-    "locations/ludhiana.html": { "call": "", "whatsapp": "" },
-    "locations/manali.html": { "call": "", "whatsapp": "" },
-    "locations/mohali.html": { "call": "", "whatsapp": "" },
-    "locations/mussoorie.html": { "call": "", "whatsapp": "" },
-    "locations/nainital.html": { "call": "", "whatsapp": "" },
-    "locations/patiala.html": { "call": "", "whatsapp": "" },
-    "locations/pune.html": { "call": "", "whatsapp": "" },
-    "locations/ramnagar.html": { "call": "", "whatsapp": "" },
-    "locations/rishikesh.html": { "call": "", "whatsapp": "" },
-    "locations/rudrapur.html": { "call": "", "whatsapp": "" },
-    "locations/shimla.html": { "call": "", "whatsapp": "" },
-    "locations/zirakpur.html": { "call": "", "whatsapp": "" }
+    "/": {
+      "call": "",
+      "whatsapp": ""
+    },
+    "uttarakhand/nainital-companions": {
+      "call": "",
+      "whatsapp": ""
+    },
+    "uttarakhand/bhimtal-service": {
+      "call": "",
+      "whatsapp": ""
+    },
+    "uttarakhand/rudrapur-guide": {
+      "call": "",
+      "whatsapp": ""
+    },
+    "uttarakhand/ramnagar-corbett": {
+      "call": "",
+      "whatsapp": ""
+    },
+    "uttarakhand/dehradun-directory": {
+      "call": "",
+      "whatsapp": ""
+    },
+    "uttarakhand/mussoorie-hills": {
+      "call": "",
+      "whatsapp": ""
+    },
+    "uttarakhand/rishikesh-stays": {
+      "call": "",
+      "whatsapp": ""
+    },
+    "metros/bangalore-companions": {
+      "call": "",
+      "whatsapp": ""
+    },
+    "punjab/chandigarh-tricity": {
+      "call": "",
+      "whatsapp": ""
+    },
+    "metros/chennai-outcalls": {
+      "call": "",
+      "whatsapp": ""
+    },
+    "himachal/himachal-retreats": {
+      "call": "",
+      "whatsapp": ""
+    },
+    "metros/hyderabad-companions": {
+      "call": "",
+      "whatsapp": ""
+    },
+    "metros/indore-directory": {
+      "call": "",
+      "whatsapp": ""
+    },
+    "metros/jaipur-concierge": {
+      "call": "",
+      "whatsapp": ""
+    },
+    "punjab/ludhiana-service": {
+      "call": "",
+      "whatsapp": ""
+    },
+    "himachal/manali-companions": {
+      "call": "",
+      "whatsapp": ""
+    },
+    "punjab/mohali-outcalls": {
+      "call": "",
+      "whatsapp": ""
+    },
+    "punjab/patiala-companions": {
+      "call": "",
+      "whatsapp": ""
+    },
+    "metros/pune-companions": {
+      "call": "",
+      "whatsapp": ""
+    },
+    "himachal/shimla-escort-guide": {
+      "call": "",
+      "whatsapp": ""
+    },
+    "punjab/zirakpur-vip": {
+      "call": "",
+      "whatsapp": ""
+    },
+    "post-ad": {
+      "call": "",
+      "whatsapp": ""
+    },
+    "support-helpdesk": {
+      "call": "",
+      "whatsapp": ""
+    },
+    "escort-safety-rules": {
+      "call": "",
+      "whatsapp": ""
+    },
+    "report-violations": {
+      "call": "",
+      "whatsapp": ""
+    },
+    "user-agreement": {
+      "call": "",
+      "whatsapp": ""
+    },
+    "data-privacy": {
+      "call": "",
+      "whatsapp": ""
+    }
   }
 };
